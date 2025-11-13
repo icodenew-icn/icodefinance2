@@ -1,7 +1,7 @@
+import { Suspense } from "react";
+import { RegisterForm } from "@/components/register-form";
 const LOGO_NAME = process.env.NEXT_PUBLIC_LOGO_NAME || "Meu Financeiro";
 const LOGO_ICON = process.env.NEXT_PUBLIC_LOGO_ICON || "$";
-
-import { RegisterForm } from "@/components/register-form";
 
 export default function LoginPage() {
   return (
@@ -18,7 +18,9 @@ export default function LoginPage() {
           {LOGO_NAME}
         </a>
 
-        <RegisterForm />
+        <Suspense fallback={null}>
+          <RegisterForm />
+        </Suspense>
       </div>
     </div>
   );

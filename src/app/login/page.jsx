@@ -1,7 +1,10 @@
+import { Suspense } from "react";
+import { LoginForm } from "@/components/login-form";
+
+export const dynamic = "force-dynamic";
+
 const LOGO_NAME = process.env.NEXT_PUBLIC_LOGO_NAME || "Meu Financeiro";
 const LOGO_ICON = process.env.NEXT_PUBLIC_LOGO_ICON || "$";
-
-import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
   return (
@@ -18,7 +21,9 @@ export default function LoginPage() {
           {LOGO_NAME}
         </a>
 
-        <LoginForm />
+        <Suspense fallback={null}>
+          <LoginForm />
+        </Suspense>
       </div>
     </div>
   );
